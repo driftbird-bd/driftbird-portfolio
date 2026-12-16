@@ -3564,8 +3564,7 @@ footer.site-footer .footer-copyright.footer-scroll-reveal{transition-delay:240ms
       conceptImage: "assets/images/image-020.jpg",
       tagline: "Quarterly hotel booking insights across multiple locations.",
       overview: "Hotel Booking Insights is a social media content project for the company, with responsibility for managing quarterly content updates. The role involves monitoring data availability, coordinating and reviewing incoming information, and transforming hotel booking statistics into engaging content for publication on the company's Facebook Page.",
-      conceptTitle: "One System, Multiple Locations",
-      concept: "The concept focuses on transforming formal hotel booking statistics into engaging, accessible, and visually appealing content by combining hospitality industry insights with seasonal and festive themes that reflect the timing of each quarterly release.\\n\\nThrough the use of festival-inspired color palettes, illustrations, and graphic elements, each edition is developed with a distinctive visual identity that brings a fresh perspective to data presentation, while maintaining clarity, consistency, and the accuracy of the information.",
+      concept: "The concept focuses on transforming formal hotel booking statistics into engaging, accessible, and visually appealing content by combining hospitality industry insights with seasonal and festive themes that reflect the timing of each quarterly release.\n\nThrough the use of festival-inspired color palettes, illustrations, and graphic elements, each edition is developed with a distinctive visual identity that brings a fresh perspective to data presentation, while maintaining clarity, consistency, and the accuracy of the information.",
       directionImages: [],
       behindTheScenes: [
         { src: "assets/images/image-072.jpg", alt: "Hotel Booking Insights — Behind The Scenes", dims: "1920 × 1080 · 16:9" }
@@ -4409,7 +4408,13 @@ Using a cute cartoon character, vibrant colors, and a relaxed storytelling style
         var hotelLiveImages = project.live.images || [];
         var hotelAImages = hotelLiveImages.slice(0, 3);
         var hotelBImages = hotelLiveImages.slice(3, 6);
-        var hotelCImages = hotelLiveImages.slice(6, 9);
+        var hotelCImages = [
+          'assets/images/image-027.jpg',
+          'assets/images/image-073.jpg',
+          'assets/images/image-074.jpg'
+        ].map(function(src){
+          return hotelLiveImages.find(function(item){ return item.image === src; });
+        }).filter(Boolean);
         var hotelImageCard = function(item, i){
           return '<div class="pd-live-hotel-card">' +
             '<img class="pd-live-hotel-image" src="' + item.image + '" alt="' + escapeAttr(item.name || (project.title + ' — Hotel ' + (i + 1))) + '" loading="lazy">' +
