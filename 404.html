@@ -705,7 +705,7 @@
 
 /* HERO */
 .pd-hero-year,.pd-hero-type{font-size:14px !important;font-weight:400 !important;color:#FFFFFF !important;}
-.pd-hero-type{text-transform:uppercase !important;}
+.pd-hero-type{text-transform:none !important;}
 .pd-title{font-size:120px !important;font-weight:700 !important;line-height:.92 !important;letter-spacing:-.03em !important;max-width:12ch !important;color:#FFFFFF !important;}
 .pd-tagline{font-size:16px !important;font-weight:400 !important;color:#FFFFFF !important;}
 @media (max-width:900px){.pd-title{font-size:72px !important;}}
@@ -3024,6 +3024,31 @@ footer.site-footer .footer-copyright.footer-scroll-reveal{transition-delay:240ms
   }
 }
 </style>
+
+<style id="project-type-filter-and-detail-layout-fix">
+/* Use the same normalized type labels for Work cards, filters, and Project Detail. */
+.pd-quickmeta{
+  grid-template-columns:minmax(220px,1fr) minmax(440px,2fr) minmax(100px,.55fr) !important;
+  column-gap:48px !important;
+}
+#pdCategory{white-space:nowrap !important;}
+/* Project Name uses the original title casing supplied in project data. */
+.pd-quickmeta > div:first-child .v{text-transform:none !important;}
+@media(max-width:900px){
+  .pd-quickmeta{
+    grid-template-columns:minmax(160px,1fr) minmax(0,1.8fr) minmax(80px,.6fr) !important;
+    column-gap:28px !important;
+  }
+}
+@media(max-width:700px){
+  .pd-quickmeta{grid-template-columns:1fr 1fr !important;gap:28px 20px !important;}
+  #pdCategory{white-space:normal !important;}
+}
+@media(max-width:480px){
+  .pd-quickmeta{grid-template-columns:1fr !important;gap:24px !important;}
+}
+</style>
+
 </head>
 <body>
 
@@ -3554,7 +3579,7 @@ footer.site-footer .footer-copyright.footer-scroll-reveal{transition-delay:240ms
       live: null
     },
     {
-      idx: "20", slug: "project-20", routeSlug: "hotel-booking-insights", title: "Hotel Booking Insights", category: "Content", year: "2026",
+      idx: "20", slug: "project-20", routeSlug: "hotel-booking-insights", title: "Hotel Booking Insights", category: "Content", categories: ["Content Design", "Graphic Design"], year: "2026",
       role: "Content Planning & Coordination / Content Design / Creative Direction / Graphic Design",
       tools: "Canva",
       guidance: "Quarterly hotel booking insights across multiple locations.",
@@ -3586,7 +3611,7 @@ footer.site-footer .footer-copyright.footer-scroll-reveal{transition-delay:240ms
       }
     },
     {
-      idx: "19", slug: "project-19", routeSlug: "valentines-day-office-content", title: "Valentine’s Day Office Content", category: "Content", year: "2026",
+      idx: "19", slug: "project-19", routeSlug: "valentines-day-office-content", title: "Valentine’s Day Office Content", category: "Content", categories: ["Content Design", "Graphic Design"], year: "2026",
       role: "Content Concept Development / Moodboard / Art Direction / Photography / Photo Editing",
       tools: "Adobe Illustrator",
       guidance: "Content created for the company’s social media during Valentine’s Day.",
@@ -3696,7 +3721,7 @@ footer.site-footer .footer-copyright.footer-scroll-reveal{transition-delay:240ms
       }
     },
     {
-      idx: "13", slug: "project-13", routeSlug: "react-khwam-rusuek-phleng-prakop-chiwit", title: "React ความรู้สึก เพลงประกอบชีวิต", category: "Content", year: "2024",
+      idx: "13", slug: "project-13", routeSlug: "react-khwam-rusuek-phleng-prakop-chiwit", title: "React ความรู้สึก เพลงประกอบชีวิต", category: "Content", categories: ["Content Design", "Motion & Animation"], year: "2024",
       role: "Comment Selection / Layout Design / Animation / Video Editing",
       services: "Comment Selection — Layout Design — Animation — Video Editing",
       tools: "Adobe Premiere Pro",
@@ -3934,10 +3959,24 @@ Using a cute cartoon character, vibrant colors, and a relaxed storytelling style
   }
 
   /* ---------------- Tile / card builders ---------------- */
+  function getProjectCategories(p){
+    if (p.categories && p.categories.length) return p.categories;
+    var categoryMap = {
+      "Graphic": ["Graphic Design"],
+      "Digital": ["Graphic Design"],
+      "Motion": ["Motion & Animation"],
+      "Animation": ["Motion & Animation"],
+      "Content": ["Content Design"],
+      "Production": ["Production"]
+    };
+    return categoryMap[p.category] || (p.category ? [p.category] : []);
+  }
+
   function workTile(p, large, i, opts){
     opts = opts || {};
     var delay = (i % 3) * 80;
-    var catText = p.displayCategory || (p.categories || [p.category]).join(' / ');
+    var projectCategories = getProjectCategories(p);
+    var catText = p.displayCategory || projectCategories.join(' / ');
     var markValue = opts.hideIndex ? '' : p.idx;
     var tileMedia = (p.cardImage || p.heroImage)
       ? '<div class="img-slot' + (p.cardHoverImage ? ' has-hover-image' : '') + '">' +
@@ -3946,7 +3985,7 @@ Using a cute cartoon character, vibrant colors, and a relaxed storytelling style
         '</div>'
       : '';
     return (
-      '<a class="work-tile reveal-media' + (large ? ' large' : '') + '" style="transition-delay:' + delay + 'ms" href="' + routeUrl(p.routeSlug || p.slug) + '" data-category="' + p.category + '">' +
+      '<a class="work-tile reveal-media' + (large ? ' large' : '') + '" style="transition-delay:' + delay + 'ms" href="' + routeUrl(p.routeSlug || p.slug) + '" data-category="' + projectCategories.join('|') + '">' +
         tileMedia +
         '<div class="work-tile-cap">' +
           '<div>' +
@@ -4045,12 +4084,12 @@ Using a cute cartoon character, vibrant colors, and a relaxed storytelling style
     titleEl.setAttribute('data-page-heading','project-title');
     titleEl.setAttribute('data-project-title-slug', project.slug || '');
     titleEl.innerHTML = projectTitleHTML;
-    var categorySource = project.heroEyebrow || project.displayCategory || project.category || '';
+    var categorySource = project.displayCategory || getProjectCategories(project).join(' / ');
     document.getElementById('pdHeroType').textContent = categorySource;
     document.getElementById('pdTagline').textContent = project.tagline || '';
     document.getElementById('pdHeroYear').textContent = project.year || '';
     document.getElementById('pdProjectName').textContent = project.title || '';
-    document.getElementById('pdCategory').textContent = project.displayCategory || (project.categories || [project.category]).join(' / ') || '';
+    document.getElementById('pdCategory').textContent = project.displayCategory || getProjectCategories(project).join(' / ');
     document.getElementById('pdYear').textContent = project.year || '';
 
     // Overview body: use the dedicated overview copy when supplied.
