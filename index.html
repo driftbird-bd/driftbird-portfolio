@@ -430,6 +430,22 @@
     margin:0;
   }
 
+  /* Project 22 — Christmas concept visuals */
+  #pdConceptSection .pd-content-body .project-22-concept-image{
+    width:calc(100vw - (2 * var(--pad-x)));
+    max-width:none;
+    margin:40px 0 40px calc(-40vw + 16px);
+    overflow:hidden;
+  }
+  #pdConceptSection .pd-content-body .project-22-concept-image img{
+    display:block;width:100%;height:auto;margin:0;
+  }
+  @media (max-width:700px){
+    #pdConceptSection .pd-content-body .project-22-concept-image{
+      width:100%;margin-left:0;
+    }
+  }
+
   /* Project 20 — Hotel Booking Insights concept visual */
   #pdConceptSection.project-20-hotel-booking .pd-content-body .project-20-concept-image{
     width:calc(100vw - (2 * var(--pad-x))) !important;
@@ -705,7 +721,7 @@
 
 /* HERO */
 .pd-hero-year,.pd-hero-type{font-size:14px !important;font-weight:400 !important;color:#FFFFFF !important;}
-.pd-hero-type{text-transform:none !important;}
+.pd-hero-type{text-transform:uppercase !important;}
 .pd-title{font-size:120px !important;font-weight:700 !important;line-height:.92 !important;letter-spacing:-.03em !important;max-width:12ch !important;color:#FFFFFF !important;}
 .pd-tagline{font-size:16px !important;font-weight:400 !important;color:#FFFFFF !important;}
 @media (max-width:900px){.pd-title{font-size:72px !important;}}
@@ -3838,11 +3854,35 @@ Using a cute cartoon character, vibrant colors, and a relaxed storytelling style
       directionImages: [],
       live: null
     },
+    {
+      idx: "22", slug: "project-22", routeSlug: "a-little-christmas-magic-in-every-detail",
+      title: "A Little Christmas Magic in Every Detail",
+      category: "Content Design", categories: ["Content Design", "Graphic Design"], year: "2026",
+      role: "Creative Concept Development / Moodboard Development & Concept Presentation / Content & Visual Direction / AI-Assisted Image Generation / Graphic Design & Layout",
+      tools: "Canva / ChatGPT",
+      heroImageName: "Project Cover",
+      heroImage: "assets/images/image-075.jpg",
+      cardImage: "assets/images/image-075.jpg",
+      tagline: "Christmas hospitality ideas shaped by thoughtful details and festive experiences.",
+      overview: "Created social media content under the Hotel & Hospitality Insights content pillar, focusing on trends and insights in the hotel and hospitality industry. Using the Christmas season as a theme, the content presents ideas for creating memorable guest experiences through thoughtful details and festive activities within hotels.",
+      conceptHtml: "The project began with the development of two creative directions: Little Things That Make Christmas Special and A Little Christmas Magic in Every Detail. Moodboards were created to present the visual direction and overall atmosphere of each concept for team selection.<div class=\"project-22-concept-image reveal-media\"><img src=\"assets/images/image-076.jpg\" alt=\"Christmas concept moodboards\" loading=\"lazy\"></div><p>The selected concept, A Little Christmas Magic in Every Detail, focuses on presenting ideas that hotels can adopt to create a joyful festive atmosphere and enhance the guest experience during the Christmas season. Through thoughtful details, seasonal decorations, and festive activities, the concept explores simple ways to make guests' stays more memorable and special.</p><p>For the visual direction, Christmas ornaments were chosen as the central visual element. Glass baubles were used to showcase objects representing five content themes: welcome gifts, personalised greetings, festive decorations, experiences and activities, and food and drinks.</p><p>This approach brings the different content themes together into a cohesive visual series, creating a distinctive festive identity while presenting hospitality ideas in an engaging and accessible way.</p><div class=\"project-22-concept-image reveal-media\"><img src=\"assets/images/image-077.jpg\" alt=\"A Little Christmas Magic in Every Detail visual direction\" loading=\"lazy\"></div>",
+      live: {
+        url: "https://www.facebook.com/share/p/1CsSAWJEjW/",
+        platform: "Facebook",
+        ctaLabel: "FACEBOOK ↗︎",
+        image: {
+          src: "assets/images/image-078.jpg",
+          alt: "A Little Christmas Magic in Every Detail — Facebook post",
+          name: "Facebook Post",
+          dims: "1080 × 1080 · 1:1"
+        }
+      }
+    },
   ];
 
   /* Work detail hero covers — use the same image as each Work card.
      For cards with default/hover states, this intentionally uses the default card image. */
-  ["project-08","project-09","project-11","project-17","project-20","project-19","project-18","project-16","project-15","project-14","project-13","project-12","project-10","project-21"].forEach(function(slug){
+  ["project-08","project-09","project-11","project-17","project-20","project-19","project-18","project-16","project-15","project-14","project-13","project-12","project-10","project-21","project-22"].forEach(function(slug){
     var match = projects.find(function(p){ return p.slug === slug; });
     if (match && match.cardImage) match.heroImage = match.cardImage;
   });
@@ -3940,6 +3980,7 @@ Using a cute cartoon character, vibrant colors, and a relaxed storytelling style
       "adobe after effects": "assets/images/image-062.png",
       "adobe premiere pro": "assets/images/image-063.png",
       "canva": "assets/images/image-064.png",
+      "chatgpt": "assets/images/image-079.png",
       "adobe lightroom": "assets/images/image-065.png",
       "tiktok effect house": "assets/images/image-066.png",
       "knorex xpo": "assets/images/image-067.png",
@@ -4161,6 +4202,8 @@ Using a cute cartoon character, vibrant colors, and a relaxed storytelling style
       dirTextEl.innerHTML = project.directionLines.map(function(line, i){
         return '<p class="reveal"' + (i ? ' style="margin-top:10px;"' : '') + '>' + escapeHtml(line) + '</p>';
       }).join('');
+    } else if (project.conceptHtml) {
+      dirTextEl.innerHTML = project.conceptHtml;
     } else {
       dirTextEl.innerHTML =
         (project.conceptTitle ? '<h3 class="pd-concept-heading reveal">' + escapeHtml(project.conceptTitle) + '</h3>' : '') +
