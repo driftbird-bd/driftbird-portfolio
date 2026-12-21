@@ -3858,14 +3858,14 @@ Using a cute cartoon character, vibrant colors, and a relaxed storytelling style
       idx: "22", slug: "project-22", routeSlug: "a-little-christmas-magic-in-every-detail",
       title: "A Little Christmas Magic in Every Detail",
       category: "Content Design", categories: ["Content Design", "Graphic Design"], year: "2026",
-      role: "Creative Concept Development / Moodboard Development & Concept Presentation / Content & Visual Direction / AI-Assisted Image Generation / Graphic Design & Layout",
+      role: "Creative Concept Development / Moodboard & Concept Presentation / Content & Visual Direction / AI-Assisted Image Generation / Graphic Design & Layout",
       tools: "Canva / ChatGPT",
       heroImageName: "Project Cover",
       heroImage: "assets/images/image-075.jpg",
       cardImage: "assets/images/image-075.jpg",
       tagline: "Christmas hospitality ideas shaped by thoughtful details and festive experiences.",
       overview: "Created social media content under the Hotel & Hospitality Insights content pillar, focusing on trends and insights in the hotel and hospitality industry. Using the Christmas season as a theme, the content presents ideas for creating memorable guest experiences through thoughtful details and festive activities within hotels.",
-      conceptHtml: "The project began with the development of two creative directions: Little Things That Make Christmas Special and A Little Christmas Magic in Every Detail. Moodboards were created to present the visual direction and overall atmosphere of each concept for team selection.<div class=\"project-22-concept-image reveal-media\"><img src=\"assets/images/image-076.jpg\" alt=\"Christmas concept moodboards\" loading=\"lazy\"></div><p>The selected concept, A Little Christmas Magic in Every Detail, focuses on presenting ideas that hotels can adopt to create a joyful festive atmosphere and enhance the guest experience during the Christmas season. Through thoughtful details, seasonal decorations, and festive activities, the concept explores simple ways to make guests' stays more memorable and special.</p><p>For the visual direction, Christmas ornaments were chosen as the central visual element. Glass baubles were used to showcase objects representing five content themes: welcome gifts, personalised greetings, festive decorations, experiences and activities, and food and drinks.</p><p>This approach brings the different content themes together into a cohesive visual series, creating a distinctive festive identity while presenting hospitality ideas in an engaging and accessible way.</p><div class=\"project-22-concept-image reveal-media\"><img src=\"assets/images/image-077.jpg\" alt=\"A Little Christmas Magic in Every Detail visual direction\" loading=\"lazy\"></div>",
+      conceptHtml: "<p class=\"reveal\">The project began with the development of two creative directions: Little Things That Make Christmas Special and A Little Christmas Magic in Every Detail. Moodboards were created to present the visual direction and overall atmosphere of each concept for team selection.</p><div class=\"project-22-concept-image reveal-media\"><img src=\"assets/images/image-076.jpg\" alt=\"Christmas concept moodboards\" loading=\"lazy\"></div><p>The selected concept, A Little Christmas Magic in Every Detail, focuses on presenting ideas that hotels can adopt to create a joyful festive atmosphere and enhance the guest experience during the Christmas season. Through thoughtful details, seasonal decorations, and festive activities, the concept explores simple ways to make guests' stays more memorable and special.</p><p>For the visual direction, Christmas ornaments were chosen as the central visual element. Glass baubles were used to showcase objects representing five content themes: welcome gifts, personalised greetings, festive decorations, experiences and activities, and food and drinks.</p><p>This approach brings the different content themes together into a cohesive visual series, creating a distinctive festive identity while presenting hospitality ideas in an engaging and accessible way.</p><div class=\"project-22-concept-image reveal-media\"><img src=\"assets/images/image-077.jpg\" alt=\"A Little Christmas Magic in Every Detail visual direction\" loading=\"lazy\"></div>",
       live: {
         url: "https://www.facebook.com/share/p/1CsSAWJEjW/",
         platform: "Facebook",
@@ -8387,8 +8387,16 @@ footer.site-footer{
     padding-bottom:56px !important;
   }
   .page[data-page="project-detail"] .pd-quickmeta{
-    grid-template-columns:1fr 1fr !important;
-    gap:28px 20px !important;
+    grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(72px,.38fr) !important;
+    column-gap:28px !important;
+    row-gap:20px !important;
+  }
+  .page[data-page="project-detail"] .pd-quickmeta > div{
+    min-width:0 !important;
+  }
+  .page[data-page="project-detail"] #pdCategory{
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
   }
   .page[data-page="project-detail"] .pd-role-tools-grid{
     row-gap:48px !important;
